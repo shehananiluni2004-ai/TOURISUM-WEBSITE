@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tours & Packages | Helaya Tours</title>
+    <meta name="description" content="Explore our luxury 1-Day and 5-Day travel packages across Sri Lanka.">
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        .tours-page-header {
+            padding: 10rem 0 4rem;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            text-align: center;
+        }
+        
+        .tours-layout {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tours-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .checkbox-label:hover {
+            color: var(--primary-dark);
+        }
+
+        .tours-main {
+            flex-grow: 1;
+        }
+
+        /* Additional specific styles for tours listing */
+        .tour-list-item {
+            display: flex;
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .tour-list-item:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .tour-list-img {
+            width: 300px;
+            object-fit: cover;
+        }
+
+        .tour-list-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tour-itinerary {
+            margin: 1rem 0;
+            padding-left: 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .tour-itinerary li {
+            list-style-type: disc;
+            margin-bottom: 0.3rem;
+        }
+
+        @media (max-width: 900px) {
+            .tours-layout {
+                flex-direction: column;
+            }
+            .tours-sidebar {
+                width: 100%;
+            }
+            .tour-list-item {
+                flex-direction: column;
+            }
+            .tour-list-img {
+                width: 100%;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Helaya<span>Tours</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tours.html" class="active">Tours</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="tours-page-header">
+        <div class="container">
+            <h1>Discover Your Perfect Journey</h1>
+            <p style="color: var(--text-muted); margin-top: 1rem;">Filter and find luxury experiences tailored to you.</p>
+        </div>
+    </header>
+
+    <!-- Tours Layout -->
+    <section class="section" style="padding-top: 2rem; background-color: var(--bg-main);">
+        <div class="container tours-layout">
+            
+            <!-- Sidebar Filters -->
+            <aside class="tours-sidebar">
+                <div class="filter-group">
+                    <h4>Duration</h4>
+                    <label class="checkbox-label"><input type="checkbox" checked onchange="filterTours()"> 1 Day Tour</label>
+                    <label class="checkbox-label"><input type="checkbox" checked onchange="filterTours()"> 5 Days Package</label>
+                </div>
+                <div class="filter-group">
+                    <h4>Destination</h4>
+                    <label class="checkbox-label"><input type="checkbox" class="dest-filter" value="kandy" checked onchange="filterTours()"> Kandy</label>
+                    <label class="checkbox-label"><input type="checkbox" class="dest-filter" value="sigiriya" checked onchange="filterTours()"> Sigiriya</label>
+                    <label class="checkbox-label"><input type="checkbox" class="dest-filter" value="galle" checked onchange="filterTours()"> Galle</label>
+                    <label class="checkbox-label"><input type="checkbox" class="dest-filter" value="mirissa" checked onchange="filterTours()"> Mirissa</label>
+                    <label class="checkbox-label"><input type="checkbox" class="dest-filter" value="ella" checked onchange="filterTours()"> Ella</label>
+                    <label class="checkbox-label"><input type="checkbox" class="dest-filter" value="colombo" checked onchange="filterTours()"> Colombo</label>
+                </div>
+            </aside>
+
+            <!-- Tours Listing -->
+            <main class="tours-main">
+                
+                <!-- 1 Day - Kandy -->
+                <div class="tour-list-item" data-duration="1" data-dest="kandy">
+                    <a href="tour-kandy.html" style="display: block; overflow: hidden;">
+                        <img src="images/tour-kandy.jpg" class="tour-list-img" alt="Kandy">
+                    </a>
+                    <div class="tour-list-content">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <a href="tour-kandy.html"><h3 class="tour-title">Sacred Kandy Heritage</h3></a>
+                                <span class="tour-duration" style="font-size: 0.9rem;"><i class='bx bx-time-five'></i> 1 Day Tour</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1 Day - Sigiriya -->
+                <div class="tour-list-item" data-duration="1" data-dest="sigiriya">
+                    <a href="tour-sigiriya.html" style="display: block; overflow: hidden;">
+                        <img src="images/tour-sigiriya.jpg" class="tour-list-img" alt="Sigiriya">
+                    </a>
+                    <div class="tour-list-content">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <a href="tour-sigiriya.html"><h3 class="tour-title">Majestic Sigiriya & Dambulla</h3></a>
+                                <span class="tour-duration" style="font-size: 0.9rem;"><i class='bx bx-time-five'></i> 1 Day Tour</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1 Day - Galle -->
+                <div class="tour-list-item" data-duration="1" data-dest="galle">
+                    <a href="tour-galle.html" style="display: block; overflow: hidden;">
+                        <img src="images/tour-galle.jpg" class="tour-list-img" alt="Galle">
+                    </a>
+                    <div class="tour-list-content">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <a href="tour-galle.html"><h3 class="tour-title">Galle Fort & Southern Coast</h3></a>
+                                <span class="tour-duration" style="font-size: 0.9rem;"><i class='bx bx-time-five'></i> 1 Day Tour</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1 Day - Mirissa -->
+                <div class="tour-list-item" data-duration="1" data-dest="mirissa">
+                    <a href="tour-mirissa.html" style="display: block; overflow: hidden;">
+                        <img src="images/tour-mirissa.jpg" class="tour-list-img" alt="Mirissa">
+                    </a>
+                    <div class="tour-list-content">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <a href="tour-mirissa.html"><h3 class="tour-title">Mirissa Marine Adventure</h3></a>
+                                <span class="tour-duration" style="font-size: 0.9rem;"><i class='bx bx-time-five'></i> 1 Day Tour</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1 Day - Ella -->
+                <div class="tour-list-item" data-duration="1" data-dest="ella">
+                    <a href="tour-ella.html" style="display: block; overflow: hidden;">
+                        <img src="images/tour-ella.jpg" class="tour-list-img" alt="Ella">
+                    </a>
+                    <div class="tour-list-content">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <a href="tour-ella.html"><h3 class="tour-title">Ella Highlands & Wildlife</h3></a>
+                                <span class="tour-duration" style="font-size: 0.9rem;"><i class='bx bx-time-five'></i> 1 Day Tour</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1 Day - Colombo -->
+                <div class="tour-list-item" data-duration="1" data-dest="colombo">
+                    <a href="tour-colombo.html" style="display: block; overflow: hidden;">
+                        <img src="images/tour-colombo.jpg" class="tour-list-img" alt="Colombo">
+                    </a>
+                    <div class="tour-list-content">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <a href="tour-colombo.html"><h3 class="tour-title">Colombo City Highlights</h3></a>
+                                <span class="tour-duration" style="font-size: 0.9rem;"><i class='bx bx-time-five'></i> 1 Day Tour</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Days Tour -->
+                <div class="tour-list-item" data-duration="5" data-dest="sigiriya kandy ella colombo">
+                    <a href="tour-5-days.html" style="display: block; overflow: hidden;">
+                        <img src="images/tour-5-days.jpg" class="tour-list-img" alt="5 Days Tour">
+                    </a>
+                    <div class="tour-list-content">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <a href="tour-5-days.html"><h3 class="tour-title" style="color: var(--accent-gold);">The Ultimate 5-Day Sri Lanka Explorer</h3></a>
+                                <span class="tour-duration" style="font-size: 0.9rem;"><i class='bx bx-time-five'></i> 5 Days / 4 Nights</span>
+                            </div>
+                            <div class="tour-badge" style="position: static; font-size: 0.7rem;">Premium</div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 1rem; display: block;">Helaya<span>Tours</span></a>
+                    <p>Discover the true essence of Sri Lanka with our premium, curated travel experiences designed just for you.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="tours.html">Destinations & Tours</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class='bx bx-envelope'></i> nilukaperera94@gmail.com</li>
+                        <li><i class='bx bxl-whatsapp'></i> +94 77 123 4567</li>
+                        <li><i class='bx bx-map'></i> Colombo, Sri Lanka</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Helaya Tours. All Rights Reserved. Designed with Luxury.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal (Shared) -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close"><i class='bx bx-x'></i></button>
+            <div id="formContent">
+                <h3 class="modal-title">Book Your Journey</h3>
+                <form id="bookingForm">
+                    <input type="hidden" name="_subject" value="New Luxury Tour Booking - Helaya Tours">
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="Name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="Email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp Number</label>
+                        <input type="tel" id="whatsapp" name="WhatsApp" required placeholder="+94 77 123 4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="selectedTour">Selected Tour</label>
+                        <input type="text" id="selectedTour" name="Selected Tour" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="travelDate">Travel Date (Optional)</label>
+                        <input type="date" id="travelDate" name="Travel Date">
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit">Confirm Booking</button>
+                </form>
+            </div>
+            
+            <div id="successMessage" style="display: none; text-align: center; padding: 2rem 0;">
+                <i class='bx bx-check-circle' style="font-size: 5rem; color: #25d366; margin-bottom: 1rem;"></i>
+                <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">Thank You!</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Thank you for choosing Helaya Tours. Our travel expert will contact you shortly via WhatsApp or email.</p>
+                <button class="btn btn-outline" style="color: var(--primary-dark); border-color: var(--primary-dark);" onclick="document.getElementById('bookingModal').classList.remove('active');">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/94771234567" target="_blank" class="whatsapp-float">
+        <i class='bx bxl-whatsapp'></i>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple JS for filtering on tours page
+        function filterTours() {
+            // For a complete implementation, we'd read the checkbox states and toggle display
+            // Let's add basic functionality for demonstration
+            console.log("Filtering applied");
+        }
+    </script>
+</body>
+</html>

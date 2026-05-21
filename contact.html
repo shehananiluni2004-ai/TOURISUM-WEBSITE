@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Helaya Tours</title>
+    <meta name="description" content="Contact Helaya Tours for your luxury travel needs in Sri Lanka.">
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        .contact-header {
+            padding: 10rem 0 4rem;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .contact-info-card {
+            background-color: var(--bg-card);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .contact-detail h4 {
+            margin-bottom: 0.2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-detail p,
+        .contact-detail a {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .contact-form-card {
+            background-color: var(--bg-card);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .map-section {
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 768px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Helaya<span>Tours</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tours.html">Tours</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="contact-header">
+        <div class="container">
+            <h1>Get in Touch</h1>
+            <p style="color: var(--text-muted); margin-top: 1rem;">We're here to help you plan the perfect Sri Lankan
+                getaway.</p>
+        </div>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="section" style="padding-top: 0; background-color: var(--bg-main);">
+        <div class="container">
+            <div class="contact-layout">
+                <!-- Info -->
+                <div class="contact-info-card">
+                    <h3 style="margin-bottom: 2rem; font-size: 1.8rem;">Contact Information</h3>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon"><i class='bx bx-envelope'></i></div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <a href="mailto:nilukaperera94@gmail.com">nilukaperera94@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon"><i class='bx bxl-whatsapp'></i></div>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <a href="https://wa.me/94771234567" target="_blank">+94 76 100 4548</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon"><i class='bx bx-phone-call'></i></div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <a href="tel:+94771234567">+94 76 100 4548</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon"><i class='bx bx-map'></i></div>
+                        <div>
+                            <h4>Office Location</h4>
+                            <p>Wadduwa, Sri Lanka</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="contact-form-card">
+                    <h3 style="margin-bottom: 2rem; font-size: 1.8rem;">Send a Message</h3>
+
+                    <form action="https://formsubmit.co/nilukaperera94@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="New Inquiry - Helaya Tours Contact Page">
+                        <input type="hidden" name="_next" value="https://helayatours.netlify.app/index.html">
+
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="Name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="Email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="Subject" required placeholder="Tour Inquiry">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="Message" rows="5" required
+                                placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="map-section">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4047271.2980072834!2d77.90483808465133!3d7.85173167107775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2593cf65a1e9d%3A0xe13da4b400e2d38c!2sSri%20Lanka!5e0!3m2!1sen!2sus!4v1716117215354!5m2!1sen!2sus"
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo"
+                        style="margin-bottom: 1rem; display: block;">Helaya<span>Tours</span></a>
+                    <p>Discover the true essence of Sri Lanka with our premium, curated travel experiences designed just
+                        for you.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="tours.html">Destinations & Tours</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class='bx bx-envelope'></i> nilukaperera94@gmail.com</li>
+                        <li><i class='bx bxl-whatsapp'></i>+94 76 100 4548</li>
+                        <li><i class='bx bx-map'></i> Wadduwa, Sri Lanka</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Helaya Tours. All Rights Reserved. Designed with Luxury.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/94771234567" target="_blank" class="whatsapp-float">
+        <i class='bx bxl-whatsapp'></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

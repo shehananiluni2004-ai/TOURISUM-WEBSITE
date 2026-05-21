@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mirissa Marine Adventure | Helaya Tours</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        .tour-detail-header {
+            height: 60vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-align: center;
+            background-image: linear-gradient(to bottom, rgba(10, 25, 47, 0.4), rgba(10, 25, 47, 0.8)), url('images/tour-mirissa.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .tour-detail-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            padding: 4rem 0;
+        }
+        .tour-info-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 100px;
+        }
+        .itinerary-list {
+            margin-top: 2rem;
+        }
+        .itinerary-item {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+        .itinerary-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+        }
+        @media (max-width: 768px) {
+            .tour-detail-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Helaya<span>Tours</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tours.html" class="active">Tours</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="tour-detail-header">
+        <div class="container">
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Mirissa Marine Adventure</h1>
+            <p style="font-size: 1.2rem;"><i class='bx bx-time-five'></i> 1 Day Tour</p>
+        </div>
+    </header>
+
+    <section class="container tour-detail-content">
+        <div>
+            <h2>Overview</h2>
+            <p style="margin: 1rem 0 2rem; color: var(--text-muted);">Embark on a thrilling oceanic journey in Mirissa, renowned globally as one of the best locations for whale watching. This tour combines marine wildlife with the laid-back surf culture of the southern coast.</p>
+            
+            <h2>Itinerary</h2>
+            <div class="itinerary-list">
+                <div class="itinerary-item">
+                    <h4>Whale Watching Safari</h4>
+                    <p style="color: var(--text-muted);">Set sail early in the morning to spot majestic Blue Whales, Sperm Whales, and playful pods of dolphins in their natural habitat.</p>
+                </div>
+                <div class="itinerary-item">
+                    <h4>Surfing & Beach Time</h4>
+                    <p style="color: var(--text-muted);">Catch some waves with a surfing lesson or simply relax on the pristine golden sands of Mirissa beach.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <div class="tour-info-card">
+                <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid #eee; padding-bottom: 1rem;">Tour Details</h3>
+                <ul style="margin-bottom: 2rem;">
+                    <li style="margin-bottom: 1rem;"><i class='bx bx-time-five' style="color: var(--accent-gold);"></i> <strong>Duration:</strong> 1 Day</li>
+                    <li style="margin-bottom: 1rem;"><i class='bx bx-map' style="color: var(--accent-gold);"></i> <strong>Destination:</strong> Mirissa</li>
+                    <li style="margin-bottom: 1rem;"><i class='bx bx-car' style="color: var(--accent-gold);"></i> <strong>Transport:</strong> Luxury Private Vehicle & Boat</li>
+                </ul>
+                <button class="btn btn-primary select-tour-btn" style="width: 100%;" data-tour="Mirissa Marine Adventure (1 Day)">Book This Tour</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal (Shared) -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close"><i class='bx bx-x'></i></button>
+            <div id="formContent">
+                <h3 class="modal-title">Book Your Journey</h3>
+                <form id="bookingForm">
+                    <input type="hidden" name="_subject" value="New Luxury Tour Booking - Helaya Tours">
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="Name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="Email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp Number</label>
+                        <input type="tel" id="whatsapp" name="WhatsApp" required placeholder="+94 77 123 4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="selectedTour">Selected Tour</label>
+                        <input type="text" id="selectedTour" name="Selected Tour" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="travelDate">Travel Date (Optional)</label>
+                        <input type="date" id="travelDate" name="Travel Date">
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit">Confirm Booking</button>
+                </form>
+            </div>
+            
+            <div id="successMessage" style="display: none; text-align: center; padding: 2rem 0;">
+                <i class='bx bx-check-circle' style="font-size: 5rem; color: #25d366; margin-bottom: 1rem;"></i>
+                <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">Thank You!</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Thank you for choosing Helaya Tours. Our travel expert will contact you shortly via WhatsApp or email.</p>
+                <button class="btn btn-outline" style="color: var(--primary-dark); border-color: var(--primary-dark);" onclick="document.getElementById('bookingModal').classList.remove('active');">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

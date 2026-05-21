@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helaya Tours | Luxury Travel in Sri Lanka</title>
+    <meta name="description" content="Discover Sri Lanka in luxury with Helaya Tours. Private tours, custom experiences, and trusted local experts for your unforgettable journey.">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Boxicons for elegant icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Helaya<span>Tours</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="tours.html">Tours</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Discover Sri Lanka in Luxury with Helaya Tours</h1>
+            <p>Private Tours • Custom Experiences • Trusted Local Experts</p>
+            <div class="hero-buttons">
+                <a href="tours.html" class="btn btn-primary">Explore Tours</a>
+                <a href="#tours" class="btn btn-outline">Book Your Journey</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-bar">
+                <div class="search-group">
+                    <label for="destination">Destination</label>
+                    <select id="destination">
+                        <option value="">Any Destination</option>
+                        <option value="kandy">Kandy</option>
+                        <option value="sigiriya">Sigiriya</option>
+                        <option value="galle">Galle</option>
+                        <option value="ella">Ella</option>
+                        <option value="mirissa">Mirissa</option>
+                        <option value="colombo">Colombo</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <label for="duration">Tour Type</label>
+                    <select id="duration">
+                        <option value="">Any Duration</option>
+                        <option value="1day">1 Day Package</option>
+                        <option value="5day">5 Day Package</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <label for="date">Travel Date</label>
+                    <input type="date" id="date">
+                </div>
+                <button class="btn btn-primary search-btn" onclick="window.location.href='tours.html'">Search Tours</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Tours -->
+    <section id="tours" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Featured Journeys</h2>
+            <div class="tours-grid">
+                <!-- Tour 1 -->
+                <div class="tour-card">
+                    <div class="tour-badge">Popular</div>
+                    <a href="tour-kandy.html" style="display: block; overflow: hidden;">
+                        <img src="images/tour-kandy.jpg" alt="Kandy Temple" class="tour-img">
+                    </a>
+                    <div class="tour-content">
+                        <a href="tour-kandy.html"><h3 class="tour-title">Sacred Kandy Heritage</h3></a>
+                        <p class="tour-desc">Experience the cultural heart of Sri Lanka. Elephant activities, Tea plantations, and the sacred Temple of Tooth Relic.</p>
+                        <div class="tour-footer">
+                            <span class="tour-duration"><i class='bx bx-time-five'></i> 1 Day Tour</span>
+                            <div class="tour-actions">
+                                <a href="tour-kandy.html" class="btn btn-outline btn-small" style="color: var(--primary-dark); border-color: var(--primary-dark);">View Details</a>
+                                <button class="btn btn-primary btn-small select-tour-btn" data-tour="Sacred Kandy Heritage (1 Day)">Select Tour</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 2 -->
+                <div class="tour-card">
+                    <a href="tour-sigiriya.html" style="display: block; overflow: hidden;">
+                        <img src="images/tour-sigiriya.jpg" alt="Sigiriya Rock" class="tour-img">
+                    </a>
+                    <div class="tour-content">
+                        <a href="tour-sigiriya.html"><h3 class="tour-title">Majestic Sigiriya Fortress</h3></a>
+                        <p class="tour-desc">Climb the ancient rock fortress, explore Dambulla caves, and enjoy a traditional village tour with authentic cuisine.</p>
+                        <div class="tour-footer">
+                            <span class="tour-duration"><i class='bx bx-time-five'></i> 1 Day Tour</span>
+                            <div class="tour-actions">
+                                <a href="tour-sigiriya.html" class="btn btn-outline btn-small" style="color: var(--primary-dark); border-color: var(--primary-dark);">View Details</a>
+                                <button class="btn btn-primary btn-small select-tour-btn" data-tour="Majestic Sigiriya Fortress (1 Day)">Select Tour</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 3 -->
+                <div class="tour-card">
+                    <div class="tour-badge" style="background-color: var(--primary-dark);">Premium</div>
+                    <a href="tour-5-days.html" style="display: block; overflow: hidden;">
+                        <img src="images/tour-5-days.jpg" alt="Ella Train" class="tour-img">
+                    </a>
+                    <div class="tour-content">
+                        <a href="tour-5-days.html"><h3 class="tour-title">The Ultimate Sri Lanka Explorer</h3></a>
+                        <p class="tour-desc">A complete 5-day luxury journey through Sigiriya, Kandy, Nuwara Eliya, Ella, and Yala National Park.</p>
+                        <div class="tour-footer">
+                            <span class="tour-duration"><i class='bx bx-time-five'></i> 5 Day Tour</span>
+                            <div class="tour-actions">
+                                <a href="tour-5-days.html" class="btn btn-outline btn-small" style="color: var(--primary-dark); border-color: var(--primary-dark);">View Details</a>
+                                <button class="btn btn-primary btn-small select-tour-btn" data-tour="The Ultimate Sri Lanka Explorer (5 Days)">Select Tour</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="tours.html" class="btn btn-outline" style="color: var(--primary-dark); border-color: var(--primary-dark);">View All Tours</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Helaya Tours</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class='bx bx-shield-alt-2 feature-icon'></i>
+                    <h3 class="feature-title">Trusted Local Guides</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Expert knowledge from locals who know the island best.</p>
+                </div>
+                <div class="feature-item">
+                    <i class='bx bx-diamond feature-icon'></i>
+                    <h3 class="feature-title">Private & Custom Tours</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Tailored experiences designed for your utmost comfort.</p>
+                </div>
+                <div class="feature-item">
+                    <i class='bx bx-car feature-icon'></i>
+                    <h3 class="feature-title">Safe Transportation</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Luxury vehicles ensuring a smooth and secure journey.</p>
+                </div>
+                <div class="feature-item">
+                    <i class='bx bx-headphone feature-icon'></i>
+                    <h3 class="feature-title">24/7 Customer Support</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">We are always here to assist you during your travels.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Explore Destinations</h2>
+            <div class="destinations-grid">
+                <div class="dest-card dest-large" onclick="window.location.href='tours.html'">
+                    <img src="images/tour-galle.jpg" alt="Galle">
+                    <div class="dest-overlay">
+                        <h3 class="dest-title">Galle</h3>
+                    </div>
+                </div>
+                <div class="dest-card dest-medium" onclick="window.location.href='tours.html'">
+                    <img src="images/tour-kandy.jpg" alt="Kandy">
+                    <div class="dest-overlay">
+                        <h3 class="dest-title">Kandy</h3>
+                    </div>
+                </div>
+                <div class="dest-card dest-small" onclick="window.location.href='tours.html'">
+                    <img src="images/tour-sigiriya.jpg" alt="Sigiriya">
+                    <div class="dest-overlay">
+                        <h3 class="dest-title">Sigiriya</h3>
+                    </div>
+                </div>
+                <div class="dest-card dest-small" onclick="window.location.href='tours.html'">
+                    <img src="images/tour-mirissa.jpg" alt="Mirissa">
+                    <div class="dest-overlay">
+                        <h3 class="dest-title">Mirissa</h3>
+                    </div>
+                </div>
+                <div class="dest-card dest-large" onclick="window.location.href='tours.html'">
+                    <img src="images/tour-ella.jpg" alt="Ella">
+                    <div class="dest-overlay">
+                        <h3 class="dest-title">Ella</h3>
+                    </div>
+                </div>
+                <div class="dest-card dest-small" onclick="window.location.href='tours.html'">
+                    <img src="images/tour-colombo.jpg" alt="Colombo">
+                    <div class="dest-overlay">
+                        <h3 class="dest-title">Colombo</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 1rem; display: block;">Helaya<span>Tours</span></a>
+                    <p>Discover the true essence of Sri Lanka with our premium, curated travel experiences designed just for you.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="tours.html">Destinations & Tours</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class='bx bx-envelope'></i> nilukaperera94@gmail.com</li>
+                        <li><i class='bx bxl-whatsapp'></i> +94 77 123 4567</li>
+                        <li><i class='bx bx-map'></i> Colombo, Sri Lanka</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Helaya Tours. All Rights Reserved. Designed with Luxury.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close"><i class='bx bx-x'></i></button>
+            <div id="formContent">
+                <h3 class="modal-title">Book Your Journey</h3>
+                <form id="bookingForm">
+                    <input type="hidden" name="_subject" value="New Luxury Tour Booking - Helaya Tours">
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="Name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="Email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp Number</label>
+                        <input type="tel" id="whatsapp" name="WhatsApp" required placeholder="+94 77 123 4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="selectedTour">Selected Tour</label>
+                        <input type="text" id="selectedTour" name="Selected Tour" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="travelDate">Travel Date (Optional)</label>
+                        <input type="date" id="travelDate" name="Travel Date">
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit">Confirm Booking</button>
+                </form>
+            </div>
+            
+            <!-- Success Message (Initially Hidden) -->
+            <div id="successMessage" style="display: none; text-align: center; padding: 2rem 0;">
+                <i class='bx bx-check-circle' style="font-size: 5rem; color: #25d366; margin-bottom: 1rem;"></i>
+                <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">Thank You!</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Thank you for choosing Helaya Tours. Our travel expert will contact you shortly via WhatsApp or email.</p>
+                <button class="btn btn-outline" style="color: var(--primary-dark); border-color: var(--primary-dark);" onclick="document.getElementById('bookingModal').classList.remove('active');">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/94771234567" target="_blank" class="whatsapp-float">
+        <i class='bx bxl-whatsapp'></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
